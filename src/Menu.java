@@ -4,10 +4,19 @@ import java.awt.event.*;
 
 public class Menu extends JPanel implements ActionListener
 {
+    //przyciski menu
     private JButton exitButton;
+    private JButton startButton;
+    private JButton settingsButton;
 
-    public Menu()
+    //referencja okna gry
+    private GameWindow window;
+
+    //layout i elementy menu glownego
+    public Menu(GameWindow window)
     {
+        this.window = window;
+
         setLayout(new GridLayout(3, 3));
         setBackground(new Color(8,86,0));
 
@@ -17,17 +26,25 @@ public class Menu extends JPanel implements ActionListener
         menu.setBackground(new Color(62,43,0));
 
         JLabel title = new JLabel("The Handalist");
+
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setForeground(Color.WHITE);
-        title.setFont(new Font("TimesRoman", Font.BOLD, 32));
+        title.setFont(new Font("Times New Roman", Font.BOLD, 32));
 
-        JButton startButton = new JButton("Rozpocznij grę");
+        startButton = new JButton("Rozpocznij grę");
 
         JButton trainingButton = new JButton("Tryb treningowy");
 
-        JButton settingsButton = new JButton("Ustawienia");
+        settingsButton = new JButton("Ustawienia");
 
         exitButton = new JButton("Wyjdź");
+
+        Font buttonFont = new Font("Times New Roman", Font.BOLD, 18);
+
+        startButton.setFont(buttonFont);
+        trainingButton.setFont(buttonFont);
+        settingsButton.setFont(buttonFont);
+        exitButton.setFont(buttonFont);
 
         menu.add(title);
         menu.add(startButton);
@@ -46,7 +63,11 @@ public class Menu extends JPanel implements ActionListener
                 add(new JLabel(""));
             }
         }
+
+        //przypisanie zdarzeń do przycisku
         exitButton.addActionListener(this);
+        startButton.addActionListener(this);
+        settingsButton.addActionListener(this);
     }
 
     public void actionPerformed(ActionEvent e)
@@ -54,6 +75,16 @@ public class Menu extends JPanel implements ActionListener
         if (e.getSource() == exitButton)
         {
             System.exit(0);
+        }
+
+        if (e.getSource() == startButton)
+        {
+            window.showGame();
+        }
+
+        if (e.getSource() == settingsButton)
+        {
+            window.showSettings();
         }
     }
 }
