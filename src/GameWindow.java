@@ -7,6 +7,8 @@ public class GameWindow extends JFrame
     private CardLayout layout;
     //przechowanie ekranów
     private JPanel screens;
+    //
+    private GameItself game;
 
     public GameWindow()
     {
@@ -22,7 +24,8 @@ public class GameWindow extends JFrame
 
         //tworzenie ekranów aplikacji
         Menu menu = new Menu(this);
-        GameItself game = new GameItself(this);
+        game = new GameItself(this);
+        PlayerCount playerCount = new PlayerCount(this);
         SettingsPanel settings = new SettingsPanel(this);
 
         //Czy Pełny ekran?
@@ -45,6 +48,7 @@ public class GameWindow extends JFrame
         //nazwy ekranów
         screens.add(menu, "menu");
         screens.add(game, "game");
+        screens.add(playerCount, "playerCount");
         screens.add(settings, "settings");
 
         add(screens);
@@ -56,9 +60,16 @@ public class GameWindow extends JFrame
         layout.show(screens, "menu");
     }
 
-    //gra
-    public void showGame()
+    public void showPlayerCount()
     {
+        layout.show(screens, "playerCount");
+    }
+
+    //gra
+    public void showGame(int opponentCount)
+    {
+        game.startGame(opponentCount);
+
         layout.show(screens, "game");
     }
 

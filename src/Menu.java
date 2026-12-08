@@ -79,7 +79,7 @@ public class Menu extends JPanel implements ActionListener
 
         if (e.getSource() == startButton)
         {
-            window.showGame();
+            window.showPlayerCount();
         }
 
         if (e.getSource() == settingsButton)
