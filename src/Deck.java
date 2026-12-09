@@ -81,7 +81,7 @@ public class Deck
     {
         for (int i = 0; i < cards.size(); i++)
         {
-            System.out.println((i + 1) + ". " + cards.get(i).getDescription());
+            System.out.println((i + 1) + ". " + cards.get(i).getCardDescription());
         }
     }
 }

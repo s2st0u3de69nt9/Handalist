@@ -1,54 +1,59 @@
 public class Card
 {
-    private int rank;
-    private String suit;
+    private int cardRank;
+    private String cardSuit;
 
     //reprezentacja karty
-    public Card(int rank, String suit)
+    public Card(int cardRank, String cardSuit)
     {
-        this.rank = rank;
-        this.suit = suit;
+        this.cardRank = cardRank;
+        this.cardSuit = cardSuit;
     }
 
     //odczytanie karty
     public int getRank()
     {
-        return rank;
+        return cardRank;
     }
 
     public String getSuit()
     {
-        return suit;
+        return cardSuit;
     }
 
     //jeśli to nie liczba
-    public String getRankName()
+    public String getRankValueName()
     {
-        if (rank == 11)
+        if (cardRank == 11)
         {
             return "Walet";
         }
 
-        if (rank == 12)
+        if (cardRank == 12)
         {
             return "Dama";
         }
 
-        if (rank == 13)
+        if (cardRank == 13)
         {
             return "Król";
         }
 
-        if (rank == 14)
+        if (cardRank == 14)
         {
             return "As";
         }
 
-        return "" + rank;
+        return "" + cardRank;
     }
 
-    public String getDescription()
+    public String getCardDescription()
     {
-        return getRankName() + " " + suit;
+        return getRankValueName() + " " + cardSuit;
+    }
+
+    public String getImagePath()
+    {
+        return "Cards/" + cardRank + "_" + cardSuit + ".png";
     }
 }

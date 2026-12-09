@@ -17,19 +17,24 @@ public class Menu extends JPanel implements ActionListener
     {
         this.window = window;
 
-        setLayout(new GridLayout(3, 3));
+        setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
         setBackground(new Color(8,86,0));
 
         JPanel menu = new JPanel();
 
-        menu.setLayout(new GridLayout(5, 1, 0, 10));
+        menu.setPreferredSize(new Dimension(460, 400));
+        menu.setLayout(new GridLayout(6, 1, 0, 10));
         menu.setBackground(new Color(62,43,0));
 
-        JLabel title = new JLabel("The Handalist");
+        JLabel theLabel = new JLabel("The");
+        theLabel.setHorizontalAlignment(JLabel.CENTER);
+        theLabel.setForeground(Color.WHITE);
+        theLabel.setFont(new Font("Times New Roman", Font.BOLD, 25));
 
-        title.setHorizontalAlignment(JLabel.CENTER);
-        title.setForeground(Color.WHITE);
-        title.setFont(new Font("Times New Roman", Font.BOLD, 32));
+        JLabel handalistLabel = new JLabel("Handalist");
+        handalistLabel.setHorizontalAlignment(JLabel.CENTER);
+        handalistLabel.setForeground(Color.WHITE);
+        handalistLabel.setFont(new Font("Times New Roman", Font.BOLD, 48));
 
         startButton = new JButton("Rozpocznij grę");
 
@@ -46,23 +51,14 @@ public class Menu extends JPanel implements ActionListener
         settingsButton.setFont(buttonFont);
         exitButton.setFont(buttonFont);
 
-        menu.add(title);
+        menu.add(theLabel);
+        menu.add(handalistLabel);
         menu.add(startButton);
         menu.add(trainingButton);
         menu.add(settingsButton);
         menu.add(exitButton);
 
-        for (int i = 0; i < 9; i++)
-        {
-            if (i == 4)
-            {
-                add(menu);
-            }
-            else
-            {
-                add(new JLabel(""));
-            }
-        }
+        add(menu);
 
         //przypisanie zdarzeń do przycisku
         exitButton.addActionListener(this);

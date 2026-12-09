@@ -12,12 +12,15 @@ public class GameItself extends JPanel implements ActionListener
 
     private JLabel[] opponentNames = new JLabel[5];
     private JLabel[] opponentPoints = new JLabel[5];
-    private JLabel[] opponentCards = new JLabel[5];
+    private JLabel[][] opponentCards = new JLabel[5][2];
+    private JLabel[] tableCards = new JLabel[5];
 
     private JLabel playerPoints;
-    private JLabel firstCard;
-    private JLabel secondCard;
-    private JLabel message;
+    private JLabel playerCard1;
+    private JLabel playerCard2;
+    private JLabel courseOfGameMessage;
+
+    private ImageIcon backOfCardImage;
 
     //interfejs rozgrywki
     public GameItself(GameWindow window)
@@ -27,78 +30,114 @@ public class GameItself extends JPanel implements ActionListener
         setLayout(new BorderLayout());
         setBackground(new Color(8, 86, 0));
 
+        backOfCardImage = loadCardImage("Cards/TylKarty.png", 95);
+
         JPanel table = new JPanel();
         table.setLayout(new BorderLayout());
         table.setBackground(new Color(8, 86, 0));
 
-        JPanel[] seats = new JPanel[5];
+        JPanel[] opponentSeats = new JPanel[5];
 
-        for (int i = 0; i < seats.length; i++)
+        for (int i = 0; i < opponentSeats.length; i++)
         {
-            seats[i] = new JPanel();
-            seats[i].setLayout(new GridLayout(3, 1));
-            seats[i].setBackground(new Color(8, 86, 0));
+            opponentSeats[i] = new JPanel();
+            opponentSeats[i].setLayout(new BorderLayout());
+            opponentSeats[i].setBackground(new Color(8, 86, 0));
+
+            JPanel details = new JPanel();
+            details.setLayout(new GridLayout(2, 1));
+            details.setBackground(new Color(8, 86, 0));
 
             opponentNames[i] = createLabel("", 18);
             opponentPoints[i] = createLabel("", 18);
-            opponentCards[i] = createLabel("", 20);
 
-            seats[i].add(opponentNames[i]);
-            seats[i].add(opponentPoints[i]);
-            seats[i].add(opponentCards[i]);
+            details.add(opponentNames[i]);
+            details.add(opponentPoints[i]);
+
+            JPanel opponentHand = new JPanel();
+            opponentHand.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+            opponentHand.setBackground(new Color(8, 86, 0));
+
+            for (int j = 0; j < 2; j++)
+            {
+                opponentCards[i][j] = createLabel("", 18);
+                opponentHand.add(opponentCards[i][j]);
+            }
+
+            opponentSeats[i].add(details, BorderLayout.NORTH);
+            opponentSeats[i].add(opponentHand, BorderLayout.CENTER);
         }
 
         JPanel top = new JPanel();
         top.setLayout(new GridLayout(1, 3));
-        top.setPreferredSize(new Dimension(0, 130));
+        top.setPreferredSize(new Dimension(0, 165));
 
-        top.add(seats[1]);
-        top.add(seats[0]);
-        top.add(seats[2]);
+        top.add(opponentSeats[1]);
+        top.add(opponentSeats[0]);
+        top.add(opponentSeats[2]);
 
         table.add(top, BorderLayout.NORTH);
 
-        seats[3].setPreferredSize(new Dimension(170, 0));
-        seats[4].setPreferredSize(new Dimension(170, 0));
+        opponentSeats[3].setPreferredSize(new Dimension(170, 0));
+        opponentSeats[4].setPreferredSize(new Dimension(170, 0));
 
-        table.add(seats[3], BorderLayout.WEST);
-        table.add(seats[4], BorderLayout.EAST);
+        table.add(opponentSeats[3], BorderLayout.WEST);
+        table.add(opponentSeats[4], BorderLayout.EAST);
 
         JPanel middle = new JPanel();
-        middle.setLayout(new GridLayout(3, 1));
+        middle.setLayout(new BorderLayout());
         middle.setBackground(new Color(62, 43, 0));
 
-        middle.add(createLabel("Pula: 0 pkt", 22));
-        middle.add(createLabel("Karty wspólne", 22));
-        middle.add(createLabel("[ ? ]  [ ? ]  [ ? ]  [ ? ]  [ ? ]", 22));
+        JPanel tableInfo = new JPanel();
+        tableInfo.setLayout(new GridLayout(2, 1));
+        tableInfo.setBackground(new Color(62, 43, 0));
+
+        tableInfo.add(createLabel("Pula: 0 pkt", 22));
+        tableInfo.add(createLabel("Karty wspólne", 22));
+
+        JPanel tableCardsPanel = new JPanel();
+        tableCardsPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 8, 25));
+        tableCardsPanel.setBackground(new Color(62, 43, 0));
+
+        for (int i = 0; i < tableCards.length; i++)
+        {
+            tableCards[i] = createCardSlot(95, 130);
+            tableCardsPanel.add(tableCards[i]);
+        }
+
+        middle.add(tableInfo, BorderLayout.NORTH);
+        middle.add(tableCardsPanel, BorderLayout.CENTER);
 
         table.add(middle, BorderLayout.CENTER);
 
         add(table, BorderLayout.CENTER);
 
         JPanel bottom = new JPanel();
-        bottom.setLayout(new GridLayout(3, 1, 0, 10));
-        bottom.setBackground(new Color(62, 43, 0));
+        bottom.setLayout(new BorderLayout());
+        bottom.setBackground(new Color(35, 15, 10));
 
         playerPoints = createLabel("", 22);
 
-        bottom.add(playerPoints);
+        bottom.add(playerPoints, BorderLayout.NORTH);
 
-        JPanel hand = new JPanel();
-        hand.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
-        hand.setBackground(new Color(62, 43, 0));
+        JPanel playerHand = new JPanel();
+        playerHand.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
+        playerHand.setBackground(new Color(35, 15, 10));
 
-        firstCard = createLabel("", 20);
-        secondCard = createLabel("", 20);
+        playerCard1 = createLabel("", 20);
+        playerCard2 = createLabel("", 20);
 
-        hand.add(firstCard);
-        hand.add(secondCard);
+        playerCard1.setPreferredSize(new Dimension(140, 190));
+        playerCard2.setPreferredSize(new Dimension(140, 190));
 
-        bottom.add(hand);
+        playerHand.add(playerCard1);
+        playerHand.add(playerCard2);
+
+        bottom.add(playerHand, BorderLayout.CENTER);
 
         JPanel controls = new JPanel();
         controls.setLayout(new FlowLayout());
-        controls.setBackground(new Color(62, 43, 0));
+        controls.setBackground(new Color(35, 15, 10));
 
         backButton = new JButton("Powrót do menu");
 
@@ -107,7 +146,7 @@ public class GameItself extends JPanel implements ActionListener
 
         controls.add(backButton);
 
-        bottom.add(controls);
+        bottom.add(controls, BorderLayout.SOUTH);
 
         add(bottom, BorderLayout.SOUTH);
 
@@ -118,9 +157,9 @@ public class GameItself extends JPanel implements ActionListener
 
         information.add(createLabel("Informacje", 22));
 
-        message = createLabel("", 18);
+        courseOfGameMessage = createLabel("", 18);
 
-        information.add(message);
+        information.add(courseOfGameMessage);
         information.add(createLabel("", 18));
 
         add(information, BorderLayout.EAST);
@@ -137,6 +176,50 @@ public class GameItself extends JPanel implements ActionListener
         label.setFont(new Font("Times New Roman", Font.BOLD, size));
 
         return label;
+    }
+
+    private JLabel createCardSlot(int width, int height)
+    {
+        JLabel label = new JLabel();
+
+        label.setPreferredSize(new Dimension(width, height));
+        label.setOpaque(true);
+        label.setBackground(new Color(40, 25, 0));
+        label.setBorder(BorderFactory.createLineBorder(new Color(90, 70, 40), 2));
+        label.setHorizontalAlignment(JLabel.CENTER);
+
+        return label;
+    }
+
+    private ImageIcon loadCardImage(String path, int height)
+    {
+        ImageIcon original = new ImageIcon(path);
+
+        if (original.getIconWidth() <= 0)
+        {
+            System.out.println("Nie udalo sie wczytac: " + path);
+            return null;
+        }
+
+        Image image = original.getImage();
+
+        Image scaledImage = image.getScaledInstance(-1, height, Image.SCALE_SMOOTH);
+
+        return new ImageIcon(scaledImage);
+    }
+
+    private void showCard(JLabel label, ImageIcon icon, String missingImageText)
+    {
+        label.setIcon(icon);
+
+        if (icon == null)
+        {
+            label.setText(missingImageText);
+        }
+        else
+        {
+            label.setText("");
+        }
     }
 
     public void startGame(int opponentCount)
@@ -180,23 +263,38 @@ public class GameItself extends JPanel implements ActionListener
 
                 opponentPoints[i].setText(players[i + 1].getPoints() + " pkt");
 
-                opponentCards[i].setText("[ ? ]  [ ? ]");
+                for (int j = 0; j < 2; j++)
+                {
+                    showCard(opponentCards[i][j], backOfCardImage, "[ ? ]");
+                }
             }
             else
             {
                 opponentNames[i].setText("");
                 opponentPoints[i].setText("");
-                opponentCards[i].setText("");
+
+                for (int j = 0; j < 2; j++)
+                {
+                    showCard(opponentCards[i][j], null, "");
+                }
             }
         }
 
         playerPoints.setText("Twoje punkty: " + players[0].getPoints());
 
-        firstCard.setText(players[0].getCard(0).getDescription());
+        Card card1 = players[0].getCard(0);
+        Card card2 = players[0].getCard(1);
 
-        secondCard.setText(players[0].getCard(1).getDescription());
+        showCard(playerCard1, loadCardImage(card1.getImagePath(), 150), card1.getCardDescription());
 
-        message.setText("Rozdano karty");
+        showCard(playerCard2, loadCardImage(card2.getImagePath(), 150), card2.getCardDescription());
+
+        for (int i = 0; i < tableCards.length; i++)
+        {
+            showCard(tableCards[i], null, "");
+        }
+
+        courseOfGameMessage.setText("Rozdano karty");
     }
 
     public void actionPerformed(ActionEvent e)

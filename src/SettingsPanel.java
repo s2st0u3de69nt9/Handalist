@@ -13,14 +13,14 @@ public class SettingsPanel extends JPanel implements ActionListener
     private JButton displayButton;
 
     private JScrollBar musicBar;
-    private JScrollBar soundBar;
+    private JScrollBar effectBar;
 
     private JLabel musicLabel;
-    private JLabel soundLabel;
+    private JLabel effectLabel;
 
     //Domyślna wartość Muzyki oraz Efektów
     private int musicVolume = 100;
-    private int soundVolume = 100;
+    private int effectVolume = 100;
 
     //potwierdzenie obsługi pełnego ekranu
     private boolean fullscreen = true;
@@ -63,16 +63,16 @@ public class SettingsPanel extends JPanel implements ActionListener
         musicLabel.setFont(labelFont);
         musicLabel.setHorizontalAlignment(JLabel.CENTER);
 
-        soundLabel = new JLabel("Głośność efektów: " + soundVolume + "%");
+        effectLabel = new JLabel("Głośność efektów: " + effectVolume + "%");
 
-        soundLabel.setForeground(Color.WHITE);
-        soundLabel.setFont(labelFont);
-        soundLabel.setHorizontalAlignment(JLabel.CENTER);
+        effectLabel.setForeground(Color.WHITE);
+        effectLabel.setFont(labelFont);
+        effectLabel.setHorizontalAlignment(JLabel.CENTER);
 
         //suwaki głośności (specyfika działania suwaka wymaga 101)
         musicBar = new JScrollBar(JScrollBar.HORIZONTAL, musicVolume, 1, 0, 101);
 
-        soundBar = new JScrollBar(JScrollBar.HORIZONTAL, soundVolume, 1, 0, 101);
+        effectBar = new JScrollBar(JScrollBar.HORIZONTAL, effectVolume, 1, 0, 101);
 
         displayButton = new JButton();
         displayButton.setFont(buttonFont);
@@ -88,8 +88,8 @@ public class SettingsPanel extends JPanel implements ActionListener
         settings.add(title);
         settings.add(musicLabel);
         settings.add(musicBar);
-        settings.add(soundLabel);
-        settings.add(soundBar);
+        settings.add(effectLabel);
+        settings.add(effectBar);
         settings.add(displayButton);
         settings.add(applyButton);
         settings.add(backButton);
@@ -107,15 +107,15 @@ public class SettingsPanel extends JPanel implements ActionListener
         if (e.getSource() == applyButton)
         {
             musicVolume = musicBar.getValue();
-            soundVolume = soundBar.getValue();
+            effectVolume = effectBar.getValue();
 
             fullscreen = pendingFullscreen;
 
             musicLabel.setText("Głośność muzyki: " + musicVolume + "%");
-            soundLabel.setText("Głośność efektów: " + soundVolume + "%");
+            effectLabel.setText("Głośność efektów: " + effectVolume + "%");
 
             System.out.println("Głośność muzyki: " + musicVolume);
-            System.out.println("Głośność efektów: " + soundVolume);
+            System.out.println("Głośność efektów: " + effectVolume);
             System.out.println("Pełny ekran: " + fullscreen);
 
             saveSettings();
@@ -133,7 +133,7 @@ public class SettingsPanel extends JPanel implements ActionListener
         if (e.getSource() == backButton)
         {
             musicBar.setValue(musicVolume);
-            soundBar.setValue(soundVolume);
+            effectBar.setValue(effectVolume);
 
             pendingFullscreen = fullscreen;
 
@@ -164,7 +164,7 @@ public class SettingsPanel extends JPanel implements ActionListener
             PrintWriter writer = new PrintWriter(settingsFile);
 
             writer.println(musicVolume);
-            writer.println(soundVolume);
+            writer.println(effectVolume);
 
             if (fullscreen == true)
             {
@@ -195,13 +195,13 @@ public class SettingsPanel extends JPanel implements ActionListener
                 Scanner reader = new Scanner(settingsFile);
 
                 int music = reader.nextInt();
-                int sound = reader.nextInt();
+                int effect = reader.nextInt();
 
                 if (music >= 0 && music <= 100 &&
-                        sound >= 0 && sound <= 100)
+                        effect >= 0 && effect <= 100)
                 {
                     musicVolume = music;
-                    soundVolume = sound;
+                    effectVolume = effect;
                 }
 
                 if (reader.hasNextInt())
@@ -234,9 +234,9 @@ public class SettingsPanel extends JPanel implements ActionListener
         return musicVolume;
     }
 
-    public int getSoundVolume()
+    public int getEffectVolume()
     {
-        return soundVolume;
+        return effectVolume;
     }
 
     public boolean isFullscreen()
