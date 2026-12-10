@@ -4,17 +4,20 @@ import java.awt.event.*;
 
 public class GameItself extends JPanel implements ActionListener
 {
-    private GameWindow window;
+    private GameWindow gameWindow;
     private JButton backButton;
 
+    //talia i uczestnicy gry
     private Deck deck;
     private Player[] players;
 
+    //elementy przeciwników
     private JLabel[] opponentNames = new JLabel[5];
     private JLabel[] opponentPoints = new JLabel[5];
     private JLabel[][] opponentCards = new JLabel[5][2];
     private JLabel[] tableCards = new JLabel[5];
 
+    //elementy gracza
     private JLabel playerPoints;
     private JLabel playerCard1;
     private JLabel playerCard2;
@@ -23,21 +26,23 @@ public class GameItself extends JPanel implements ActionListener
     private ImageIcon backOfCardImage;
 
     //interfejs rozgrywki
-    public GameItself(GameWindow window)
+    public GameItself(GameWindow gameWindow)
     {
-        this.window = window;
+        this.gameWindow = gameWindow;
 
         setLayout(new BorderLayout());
         setBackground(new Color(8, 86, 0));
 
         backOfCardImage = loadCardImage("Cards/TylKarty.png", 95);
 
+        //stół pokerowy
         JPanel table = new JPanel();
         table.setLayout(new BorderLayout());
         table.setBackground(new Color(8, 86, 0));
 
         JPanel[] opponentSeats = new JPanel[5];
 
+        //tworzenie miejsc dla przeciwników
         for (int i = 0; i < opponentSeats.length; i++)
         {
             opponentSeats[i] = new JPanel();
@@ -68,6 +73,7 @@ public class GameItself extends JPanel implements ActionListener
             opponentSeats[i].add(opponentHand, BorderLayout.CENTER);
         }
 
+        //górne miejsca dla przeciwników
         JPanel top = new JPanel();
         top.setLayout(new GridLayout(1, 3));
         top.setPreferredSize(new Dimension(0, 165));
@@ -81,13 +87,16 @@ public class GameItself extends JPanel implements ActionListener
         opponentSeats[3].setPreferredSize(new Dimension(170, 0));
         opponentSeats[4].setPreferredSize(new Dimension(170, 0));
 
+        //boczne miejsca
         table.add(opponentSeats[3], BorderLayout.WEST);
         table.add(opponentSeats[4], BorderLayout.EAST);
 
+        //stół z talią i kartami wspólnymi
         JPanel middle = new JPanel();
         middle.setLayout(new BorderLayout());
         middle.setBackground(new Color(62, 43, 0));
 
+        //informacje co się dzieje na stole
         JPanel tableInfo = new JPanel();
         tableInfo.setLayout(new GridLayout(2, 1));
         tableInfo.setBackground(new Color(62, 43, 0));
@@ -112,6 +121,7 @@ public class GameItself extends JPanel implements ActionListener
 
         add(table, BorderLayout.CENTER);
 
+        //panel urzytkownika
         JPanel bottom = new JPanel();
         bottom.setLayout(new BorderLayout());
         bottom.setBackground(new Color(35, 15, 10));
@@ -135,6 +145,7 @@ public class GameItself extends JPanel implements ActionListener
 
         bottom.add(playerHand, BorderLayout.CENTER);
 
+        //kontrolowanie rozgrywki
         JPanel controls = new JPanel();
         controls.setLayout(new FlowLayout());
         controls.setBackground(new Color(35, 15, 10));
@@ -150,6 +161,7 @@ public class GameItself extends JPanel implements ActionListener
 
         add(bottom, BorderLayout.SOUTH);
 
+        //informacje o przebiegu rozgrywki
         JPanel information = new JPanel();
         information.setLayout(new GridLayout(3, 1));
         information.setBackground(Color.BLACK);
@@ -167,6 +179,7 @@ public class GameItself extends JPanel implements ActionListener
         backButton.addActionListener(this);
     }
 
+    //jednolita stylistyka etykiet
     private JLabel createLabel(String text, int size)
     {
         JLabel label = new JLabel(text);
@@ -178,6 +191,7 @@ public class GameItself extends JPanel implements ActionListener
         return label;
     }
 
+    //puste miejsca na kart
     private JLabel createCardSlot(int width, int height)
     {
         JLabel label = new JLabel();
@@ -191,6 +205,7 @@ public class GameItself extends JPanel implements ActionListener
         return label;
     }
 
+    //odczytanie zdjęć kart
     private ImageIcon loadCardImage(String path, int height)
     {
         ImageIcon original = new ImageIcon(path);
@@ -203,15 +218,18 @@ public class GameItself extends JPanel implements ActionListener
 
         Image image = original.getImage();
 
-        Image scaledImage = image.getScaledInstance(-1, height, Image.SCALE_SMOOTH);
+        //skalowanie obrazu
+        Image scaledImage = image.getScaledInstance(-1, height, Image.SCALE_DEFAULT);
 
         return new ImageIcon(scaledImage);
     }
 
+    //wyświetlenie grafiki karty
     private void showCard(JLabel label, ImageIcon icon, String missingImageText)
     {
         label.setIcon(icon);
 
+        //jeśli brakuje zdjęcia
         if (icon == null)
         {
             label.setText(missingImageText);
@@ -222,7 +240,8 @@ public class GameItself extends JPanel implements ActionListener
         }
     }
 
-    public void startGame(int opponentCount)
+    //rozpoczęcie nowej gry
+    public void startGame(int opponentCount, String playerName)
     {
         if (opponentCount < 1 || opponentCount > 5)
         {
@@ -233,41 +252,46 @@ public class GameItself extends JPanel implements ActionListener
 
         deck.shuffle();
 
+        //tablica graczy i przeciwników
         players = new Player[opponentCount + 1];
 
-        players[0] = new Player("Gracz", 1000);
+        players[0] = new Player(playerName, 1000);
 
         for (int i = 1; i < players.length; i++)
         {
             players[i] = new Player("Przeciwnik " + i, 1000);
         }
 
+        //rozdanie po jednej karcie każdemu graczowi
         for (int round = 0; round < 2; round++)
         {
             for (int i = 0; i < players.length; i++)
             {
-                players[i].receiveCard(deck.drawCard());
+                players[i].receiveCard(deck.draw());
             }
         }
+
 
         updateTable();
     }
 
+    //aktualizacja elementów na stole
     private void updateTable()
     {
         for (int i = 0; i < opponentNames.length; i++)
         {
             if (i + 1 < players.length)
             {
-                opponentNames[i].setText(players[i + 1].getName());
+                opponentNames[i].setText(players[i + 1].getPlayerName());
 
-                opponentPoints[i].setText(players[i + 1].getPoints() + " pkt");
+                opponentPoints[i].setText(players[i + 1].getPlayerPoints() + " pkt");
 
                 for (int j = 0; j < 2; j++)
                 {
                     showCard(opponentCards[i][j], backOfCardImage, "[ ? ]");
                 }
             }
+            //czyszczenie pustych miejsc przy stole
             else
             {
                 opponentNames[i].setText("");
@@ -280,14 +304,14 @@ public class GameItself extends JPanel implements ActionListener
             }
         }
 
-        playerPoints.setText("Twoje punkty: " + players[0].getPoints());
+        playerPoints.setText(players[0].getPlayerName() + " | Punkty: " + players[0].getPlayerPoints());
 
         Card card1 = players[0].getCard(0);
         Card card2 = players[0].getCard(1);
 
-        showCard(playerCard1, loadCardImage(card1.getImagePath(), 150), card1.getCardDescription());
+        showCard(playerCard1, loadCardImage(card1.getImagePath(), 190), card1.getCardDescription());
 
-        showCard(playerCard2, loadCardImage(card2.getImagePath(), 150), card2.getCardDescription());
+        showCard(playerCard2, loadCardImage(card2.getImagePath(), 190), card2.getCardDescription());
 
         for (int i = 0; i < tableCards.length; i++)
         {
@@ -297,12 +321,12 @@ public class GameItself extends JPanel implements ActionListener
         courseOfGameMessage.setText("Rozdano karty");
     }
 
-    public void actionPerformed(ActionEvent e)
+    public void actionPerformed(ActionEvent buttonEvent)
     {
         //obsługa przycisku powrotu do menu
-        if (e.getSource() == backButton)
+        if (buttonEvent.getSource() == backButton)
         {
-            window.showMenu();
+            gameWindow.showMenu();
         }
     }
 }

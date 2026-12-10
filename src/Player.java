@@ -2,34 +2,34 @@ import java.util.ArrayList;
 
 public class Player
 {
-    private String name;
-    private int points;
-    private ArrayList<Card> hand;
+    private String playerName;
+    private int playerPoints;
+    private ArrayList<Card> playerHand;
 
-    public Player(String name, int points)
+    public Player(String playerName, int playerPoints)
     {
-        this.name = name;
-        this.points = points;
+        this.playerName = playerName;
+        this.playerPoints = playerPoints;
 
-        hand = new ArrayList<Card>();
+        playerHand = new ArrayList<Card>();
     }
 
-    public String getName()
+    public String getPlayerName()
     {
-        return name;
+        return playerName;
     }
 
-    public int getPoints()
+    public int getPlayerPoints()
     {
-        return points;
+        return playerPoints;
     }
 
     //przyjęcie kart
     public boolean receiveCard(Card card)
     {
-        if (card != null && hand.size() < 2)
+        if (card != null && playerHand.size() < 2)
         {
-            hand.add(card);
+            playerHand.add(card);
 
             return true;
         }
@@ -37,17 +37,18 @@ public class Player
         return false;
     }
 
-    public int getCardCount()
+    //ilość kart
+    public int getHandCount()
     {
-        return hand.size();
+        return playerHand.size();
     }
 
     //pobieranie kart
-    public Card getCard(int index)
+    public Card getCard(int cardIndex)
     {
-        if (index >= 0 && index < hand.size())
+        if (cardIndex >= 0 && cardIndex < playerHand.size())
         {
-            return hand.get(index);
+            return playerHand.get(cardIndex);
         }
 
         return null;
@@ -56,9 +57,9 @@ public class Player
     //zabieranie kart
     public void clearHand()
     {
-        while (hand.size() > 0)
+        while (playerHand.size() > 0)
         {
-            hand.remove(0);
+            playerHand.remove(0);
         }
     }
 }

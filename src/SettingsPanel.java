@@ -1,3 +1,4 @@
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -6,17 +7,17 @@ import java.util.Scanner;
 
 public class SettingsPanel extends JPanel implements ActionListener
 {
-    private GameWindow window;
+    private GameWindow gameWindow;
 
     private JButton applyButton;
     private JButton backButton;
-    private JButton displayButton;
+    private JButton displayModeButton;
 
-    private JScrollBar musicBar;
-    private JScrollBar effectBar;
+    private JScrollBar musicVolumeBar;
+    private JScrollBar effectVolumeBar;
 
-    private JLabel musicLabel;
-    private JLabel effectLabel;
+    private JLabel musicVolumeText;
+    private JLabel effectVolumeText;
 
     //Domyślna wartość Muzyki oraz Efektów
     private int musicVolume = 100;
@@ -24,29 +25,29 @@ public class SettingsPanel extends JPanel implements ActionListener
 
     //potwierdzenie obsługi pełnego ekranu
     private boolean fullscreen = true;
-    private boolean pendingFullscreen;
+    private boolean unsavedFullscreen;
 
     //plik przechowujący ustawienia
     private File settingsFile = new File("settings.txt");
 
     //interfejs ustawień
-    public SettingsPanel(GameWindow window)
+    public SettingsPanel(GameWindow gameWindow)
     {
-        this.window = window;
+        this.gameWindow = gameWindow;
 
         //wczytanie ustawień
         loadSettings();
 
-        pendingFullscreen = fullscreen;
+        unsavedFullscreen = fullscreen;
 
         setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
         setBackground(new Color(8, 86, 0));
 
-        JPanel settings = new JPanel();
+        JPanel settingsPanel = new JPanel();
 
-        settings.setPreferredSize(new Dimension(460, 455));
-        settings.setLayout(new GridLayout(8, 1, 0, 10));
-        settings.setBackground(new Color(62, 43, 0));
+        settingsPanel.setPreferredSize(new Dimension(460, 455));
+        settingsPanel.setLayout(new GridLayout(8, 1, 0, 10));
+        settingsPanel.setBackground(new Color(62, 43, 0));
 
         Font buttonFont = new Font("Times New Roman", Font.BOLD, 18);
         Font labelFont = new Font("Times New Roman", Font.BOLD, 20);
@@ -57,27 +58,28 @@ public class SettingsPanel extends JPanel implements ActionListener
         title.setForeground(Color.WHITE);
         title.setFont(new Font("Times New Roman", Font.BOLD, 32));
 
-        musicLabel = new JLabel("Głośność muzyki: " + musicVolume + "%");
+        musicVolumeText = new JLabel("Głośność muzyki: " + musicVolume + "%");
 
-        musicLabel.setForeground(Color.WHITE);
-        musicLabel.setFont(labelFont);
-        musicLabel.setHorizontalAlignment(JLabel.CENTER);
+        musicVolumeText.setForeground(Color.WHITE);
+        musicVolumeText.setFont(labelFont);
+        musicVolumeText.setHorizontalAlignment(JLabel.CENTER);
 
-        effectLabel = new JLabel("Głośność efektów: " + effectVolume + "%");
+        effectVolumeText = new JLabel("Głośność efektów: " + effectVolume + "%");
 
-        effectLabel.setForeground(Color.WHITE);
-        effectLabel.setFont(labelFont);
-        effectLabel.setHorizontalAlignment(JLabel.CENTER);
+        effectVolumeText.setForeground(Color.WHITE);
+        effectVolumeText.setFont(labelFont);
+        effectVolumeText.setHorizontalAlignment(JLabel.CENTER);
 
         //suwaki głośności (specyfika działania suwaka wymaga 101)
-        musicBar = new JScrollBar(JScrollBar.HORIZONTAL, musicVolume, 1, 0, 101);
+        musicVolumeBar = new JScrollBar(JScrollBar.HORIZONTAL, musicVolume, 1, 0, 101);
 
-        effectBar = new JScrollBar(JScrollBar.HORIZONTAL, effectVolume, 1, 0, 101);
+        effectVolumeBar = new JScrollBar(JScrollBar.HORIZONTAL, effectVolume, 1, 0, 101);
 
-        displayButton = new JButton();
-        displayButton.setFont(buttonFont);
+        displayModeButton = new JButton();
+        displayModeButton.setFont(buttonFont);
 
-        updateDisplayButton();
+        //aktualizacja przycisku opcji wyświetlania
+        updateDisplayModeButton();
 
         applyButton = new JButton("Zastosuj");
         backButton = new JButton("Powrót do menu");
@@ -85,34 +87,34 @@ public class SettingsPanel extends JPanel implements ActionListener
         applyButton.setFont(buttonFont);
         backButton.setFont(buttonFont);
 
-        settings.add(title);
-        settings.add(musicLabel);
-        settings.add(musicBar);
-        settings.add(effectLabel);
-        settings.add(effectBar);
-        settings.add(displayButton);
-        settings.add(applyButton);
-        settings.add(backButton);
+        settingsPanel.add(title);
+        settingsPanel.add(musicVolumeText);
+        settingsPanel.add(musicVolumeBar);
+        settingsPanel.add(effectVolumeText);
+        settingsPanel.add(effectVolumeBar);
+        settingsPanel.add(displayModeButton);
+        settingsPanel.add(applyButton);
+        settingsPanel.add(backButton);
 
-        add(settings);
+        add(settingsPanel);
 
-        displayButton.addActionListener(this);
+        displayModeButton.addActionListener(this);
         applyButton.addActionListener(this);
         backButton.addActionListener(this);
     }
 
-    public void actionPerformed(ActionEvent e)
+    public void actionPerformed(ActionEvent buttonEvent)
     {
         //zatwierdzenie ustawień
-        if (e.getSource() == applyButton)
+        if (buttonEvent.getSource() == applyButton)
         {
-            musicVolume = musicBar.getValue();
-            effectVolume = effectBar.getValue();
+            musicVolume = musicVolumeBar.getValue();
+            effectVolume = effectVolumeBar.getValue();
 
-            fullscreen = pendingFullscreen;
+            fullscreen = unsavedFullscreen;
 
-            musicLabel.setText("Głośność muzyki: " + musicVolume + "%");
-            effectLabel.setText("Głośność efektów: " + effectVolume + "%");
+            musicVolumeText.setText("Głośność muzyki: " + musicVolume + "%");
+            effectVolumeText.setText("Głośność efektów: " + effectVolume + "%");
 
             System.out.println("Głośność muzyki: " + musicVolume);
             System.out.println("Głośność efektów: " + effectVolume);
@@ -122,37 +124,37 @@ public class SettingsPanel extends JPanel implements ActionListener
         }
 
         //tryb wyświetlania
-        if (e.getSource() == displayButton)
+        if (buttonEvent.getSource() == displayModeButton)
         {
-            pendingFullscreen = !pendingFullscreen;
+            unsavedFullscreen = !unsavedFullscreen;
 
-            updateDisplayButton();
+            updateDisplayModeButton();
         }
 
         //przycisk powrotu do menu
-        if (e.getSource() == backButton)
+        if (buttonEvent.getSource() == backButton)
         {
-            musicBar.setValue(musicVolume);
-            effectBar.setValue(effectVolume);
+            musicVolumeBar.setValue(musicVolume);
+            effectVolumeBar.setValue(effectVolume);
 
-            pendingFullscreen = fullscreen;
+            unsavedFullscreen = fullscreen;
 
-            updateDisplayButton();
+            updateDisplayModeButton();
 
-            window.showMenu();
+            gameWindow.showMenu();
         }
     }
 
     //aktualizacja ustawień
-    private void updateDisplayButton()
+    private void updateDisplayModeButton()
     {
-        if (pendingFullscreen == true)
+        if (unsavedFullscreen == true)
         {
-            displayButton.setText("Tryb: pełny ekran (po restarcie)");
+            displayModeButton.setText("Tryb: pełny ekran (po restarcie)");
         }
         else
         {
-            displayButton.setText("Tryb: okienkowy (po restarcie)");
+            displayModeButton.setText("Tryb: okienkowy (po restarcie)");
         }
     }
 
@@ -161,25 +163,25 @@ public class SettingsPanel extends JPanel implements ActionListener
     {
         try
         {
-            PrintWriter writer = new PrintWriter(settingsFile);
+            PrintWriter settingsWriter = new PrintWriter(settingsFile);
 
-            writer.println(musicVolume);
-            writer.println(effectVolume);
+            settingsWriter.println(musicVolume);
+            settingsWriter.println(effectVolume);
 
             if (fullscreen == true)
             {
-                writer.println(1);
+                settingsWriter.println(1);
             }
             else
             {
-                writer.println(0);
+                settingsWriter.println(0);
             }
 
-            writer.close();
+            settingsWriter.close();
 
             System.out.println("Zapisano ustawienia.");
         }
-        catch (Exception e)
+        catch (Exception exception)
         {
             System.out.println("Błąd zapisu ustawień.");
         }
@@ -192,37 +194,38 @@ public class SettingsPanel extends JPanel implements ActionListener
         {
             try
             {
-                Scanner reader = new Scanner(settingsFile);
+                Scanner settingsReader = new Scanner(settingsFile);
 
-                int music = reader.nextInt();
-                int effect = reader.nextInt();
+                int savedMusicVolume = settingsReader.nextInt();
+                int savedEffectVolume = settingsReader.nextInt();
 
-                if (music >= 0 && music <= 100 &&
-                        effect >= 0 && effect <= 100)
+                if (savedMusicVolume >= 0 && savedMusicVolume <= 100 &&
+                        savedEffectVolume >= 0 && savedEffectVolume <= 100)
                 {
-                    musicVolume = music;
-                    effectVolume = effect;
+                    musicVolume = savedMusicVolume;
+                    effectVolume = savedEffectVolume;
                 }
 
-                if (reader.hasNextInt())
+                //sprawdzenie obecności zmiany trybu wyświetlania
+                if (settingsReader.hasNextInt())
                 {
-                    int display = reader.nextInt();
+                    int savedDisplayMode = settingsReader.nextInt();
 
-                    if (display == 1)
+                    if (savedDisplayMode == 1)
                     {
                         fullscreen = true;
                     }
-                    else if (display == 0)
+                    else if (savedDisplayMode == 0)
                     {
                         fullscreen = false;
                     }
                 }
 
-                reader.close();
+                settingsReader.close();
 
                 System.out.println("Wczytano ustawienia.");
             }
-            catch (Exception e)
+            catch (Exception exception)
             {
                 System.out.println("Błąd odczytu ustawień.");
             }

@@ -3,7 +3,7 @@ public class Card
     private int cardRank;
     private String cardSuit;
 
-    //reprezentacja karty
+    //utworzenie karty
     public Card(int cardRank, String cardSuit)
     {
         this.cardRank = cardRank;
@@ -47,11 +47,13 @@ public class Card
         return "" + cardRank;
     }
 
+    //opis karty
     public String getCardDescription()
     {
         return getRankValueName() + " " + cardSuit;
     }
 
+    //ścieżka do obrazu karty
     public String getImagePath()
     {
         return "Cards/" + cardRank + "_" + cardSuit + ".png";

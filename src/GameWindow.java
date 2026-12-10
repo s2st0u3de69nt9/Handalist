@@ -4,10 +4,10 @@ import java.awt.*;
 public class GameWindow extends JFrame
 {
     //przełączanie ekranów
-    private CardLayout layout;
+    private CardLayout screenSwitch;
     //przechowanie ekranów
-    private JPanel screens;
-    //
+    private JPanel gameScreens;
+
     private GameItself game;
 
     public GameWindow()
@@ -17,13 +17,13 @@ public class GameWindow extends JFrame
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        layout = new CardLayout();
+        screenSwitch = new CardLayout();
 
-        screens = new JPanel();
-        screens.setLayout(layout);
+        gameScreens = new JPanel();
+        gameScreens.setLayout(screenSwitch);
 
         //tworzenie ekranów aplikacji
-        Menu menu = new Menu(this);
+        Menu mainMenu = new Menu(this);
         game = new GameItself(this);
         PlayerCount playerCount = new PlayerCount(this);
         SettingsPanel settings = new SettingsPanel(this);
@@ -33,10 +33,10 @@ public class GameWindow extends JFrame
         {
             setUndecorated(true);
 
-            //aktualna wartość ekranu
-            Dimension d = Toolkit.getDefaultToolkit().getScreenSize();
+            //dostosowanie rozdzielczości do monitora
+            Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
-            setSize(d.width, d.height);
+            setSize(screenSize.width, screenSize.height);
             setLocation(0, 0);
         }
         else
@@ -46,36 +46,40 @@ public class GameWindow extends JFrame
         }
 
         //nazwy ekranów
-        screens.add(menu, "menu");
-        screens.add(game, "game");
-        screens.add(playerCount, "playerCount");
-        screens.add(settings, "settings");
+        gameScreens.add(mainMenu, "menu");
+        gameScreens.add(game, "game");
+        gameScreens.add(playerCount, "playerCount");
+        gameScreens.add(settings, "settings");
 
-        add(screens);
+        add(gameScreens);
     }
 
     //menu główne
     public void showMenu()
     {
-        layout.show(screens, "menu");
+        screenSwitch.show(gameScreens, "menu");
     }
 
+    //wybór ilości graczy
     public void showPlayerCount()
     {
-        layout.show(screens, "playerCount");
+        screenSwitch.show(gameScreens, "playerCount");
     }
 
     //gra
-    public void showGame(int opponentCount)
+    public void showGame(int opponentCount, String playerName)
     {
-        game.startGame(opponentCount);
-
-        layout.show(screens, "game");
+        //czy dobra ilość graczy
+        if (opponentCount >= 1 && opponentCount <= 5)
+        {
+            game.startGame(opponentCount, playerName);
+            screenSwitch.show(gameScreens, "game");
+        }
     }
 
     //ustawienia
     public void showSettings()
     {
-        layout.show(screens, "settings");
+        screenSwitch.show(gameScreens, "settings");
     }
 }

@@ -6,37 +6,37 @@ public class Menu extends JPanel implements ActionListener
 {
     //przyciski menu
     private JButton exitButton;
-    private JButton startButton;
+    private JButton newGameButton;
     private JButton settingsButton;
 
     //referencja okna gry
-    private GameWindow window;
+    private GameWindow gameWindow;
 
     //layout i elementy menu glownego
-    public Menu(GameWindow window)
+    public Menu(GameWindow gameWindow)
     {
-        this.window = window;
+        this.gameWindow = gameWindow;
 
         setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
-        setBackground(new Color(8,86,0));
+        setBackground(new Color(8, 86, 0));
 
-        JPanel menu = new JPanel();
+        JPanel menuPanel = new JPanel();
 
-        menu.setPreferredSize(new Dimension(460, 400));
-        menu.setLayout(new GridLayout(6, 1, 0, 10));
-        menu.setBackground(new Color(62,43,0));
+        menuPanel.setPreferredSize(new Dimension(460, 400));
+        menuPanel.setLayout(new GridLayout(6, 1, 0, 10));
+        menuPanel.setBackground(new Color(62, 43, 0));
 
         JLabel theLabel = new JLabel("The");
         theLabel.setHorizontalAlignment(JLabel.CENTER);
         theLabel.setForeground(Color.WHITE);
-        theLabel.setFont(new Font("Times New Roman", Font.BOLD, 25));
+        theLabel.setFont(new Font("Times New Roman", Font.BOLD, 30));
 
         JLabel handalistLabel = new JLabel("Handalist");
         handalistLabel.setHorizontalAlignment(JLabel.CENTER);
         handalistLabel.setForeground(Color.WHITE);
         handalistLabel.setFont(new Font("Times New Roman", Font.BOLD, 48));
 
-        startButton = new JButton("Rozpocznij grę");
+        newGameButton = new JButton("Rozpocznij grę");
 
         JButton trainingButton = new JButton("Tryb treningowy");
 
@@ -46,41 +46,42 @@ public class Menu extends JPanel implements ActionListener
 
         Font buttonFont = new Font("Times New Roman", Font.BOLD, 18);
 
-        startButton.setFont(buttonFont);
+        newGameButton.setFont(buttonFont);
         trainingButton.setFont(buttonFont);
         settingsButton.setFont(buttonFont);
         exitButton.setFont(buttonFont);
 
-        menu.add(theLabel);
-        menu.add(handalistLabel);
-        menu.add(startButton);
-        menu.add(trainingButton);
-        menu.add(settingsButton);
-        menu.add(exitButton);
+        menuPanel.add(theLabel);
+        menuPanel.add(handalistLabel);
+        menuPanel.add(newGameButton);
+        menuPanel.add(trainingButton);
+        menuPanel.add(settingsButton);
+        menuPanel.add(exitButton);
 
-        add(menu);
+        add(menuPanel);
 
         //przypisanie zdarzeń do przycisku
         exitButton.addActionListener(this);
-        startButton.addActionListener(this);
+        newGameButton.addActionListener(this);
         settingsButton.addActionListener(this);
     }
 
-    public void actionPerformed(ActionEvent e)
+    //obsługa menu
+    public void actionPerformed(ActionEvent event)
     {
-        if (e.getSource() == exitButton)
+        if (event.getSource() == exitButton)
         {
             System.exit(0);
         }
 
-        if (e.getSource() == startButton)
+        if (event.getSource() == newGameButton)
         {
-            window.showPlayerCount();
+            gameWindow.showPlayerCount();
         }
 
-        if (e.getSource() == settingsButton)
+        if (event.getSource() == settingsButton)
         {
-            window.showSettings();
+            gameWindow.showSettings();
         }
     }
 }

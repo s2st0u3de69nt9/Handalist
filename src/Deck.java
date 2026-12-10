@@ -3,57 +3,57 @@ import java.util.Random;
 
 public class Deck
 {
-    private ArrayList<Card> cards;
+    private ArrayList<Card> cardDeck;
     private Random random = new Random();
 
     public Deck()
     {
-        cards = new ArrayList<Card>();
+        cardDeck = new ArrayList<Card>();
 
-        String[] suits = {"kier", "karo", "trefl", "pik"};
+        String[] cardSuits = {"kier", "karo", "trefl", "pik"};
 
         //wszystkie kombinacje kart w talii
         for (int i = 0; i < 4; i++)
         {
-            for (int rank = 2; rank <= 14; rank++)
+            for (int cardRank = 2; cardRank <= 14; cardRank++)
             {
-                cards.add(new Card(rank, suits[i]));
+                cardDeck.add(new Card(cardRank, cardSuits[i]));
             }
         }
     }
 
-    public int getCardCount()
+    public int getDeckCount()
     {
-        return cards.size();
+        return cardDeck.size();
     }
 
-    //rozdanie kart
-    public Card drawCard()
+    //wzięcie pierwszej karty
+    public Card draw()
     {
-        if (cards.size() == 0)
+        if (cardDeck.size() == 0)
         {
             return null;
         }
 
-        Card card = cards.get(0);
+        Card card = cardDeck.get(0);
 
-        cards.remove(0);
+        cardDeck.remove(0);
 
         return card;
     }
 
-    //przetasowanie
-    public void cut(int count)
+    //przełożenie
+    public void cut(int cutCount)
     {
-        if (count > 0 && count < cards.size())
+        if (cutCount > 0 && cutCount < cardDeck.size())
         {
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < cutCount; i++)
             {
-                Card card = cards.get(0);
+                Card card = cardDeck.get(0);
 
-                cards.remove(0);
+                cardDeck.remove(0);
 
-                cards.add(card);
+                cardDeck.add(card);
             }
         }
     }
@@ -63,26 +63,19 @@ public class Deck
     {
         ArrayList<Card> shuffledCards = new ArrayList<Card>();
 
-        while (cards.size() > 0)
+        while (cardDeck.size() > 0)
         {
-            int index = random.nextInt(cards.size());
+            //losowanie indeksu karty z pozostałej talii
+            int randomSelectedCard = random.nextInt(cardDeck.size());
 
-            Card card = cards.get(index);
+            Card card = cardDeck.get(randomSelectedCard);
 
-            cards.remove(index);
+            cardDeck.remove(randomSelectedCard);
 
             shuffledCards.add(card);
         }
 
-        cards = shuffledCards;
-    }
-
-    public void printDeck()
-    {
-        for (int i = 0; i < cards.size(); i++)
-        {
-            System.out.println((i + 1) + ". " + cards.get(i).getCardDescription());
-        }
+        //talia zostaje przetasowana
+        cardDeck = shuffledCards;
     }
 }
-
